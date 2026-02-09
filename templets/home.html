@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <h1>Welcome to the movie review page</h1>
+    <p>This is the home page of our fastapi application.</p>
+    <input type="text" placeholder="Search for movies..." id="search-input">
+    <button id="search-button">Search</button>
+</body>
+<script>
+    document.getElementById('search-button').addEventListener('click', function() {
+        const query = document.getElementById('search-input').value;
+        if (query) {
+            window.location.href = `/search?query=${encodeURIComponent(query)}`;
+        }
+    });
+</html>
